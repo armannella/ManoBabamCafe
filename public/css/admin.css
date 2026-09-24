@@ -335,26 +335,37 @@ body {
 
 /* Mobile */
 
+/* Mobile Optimizations */
 @media (max-width: 767px) {
-
+    /* سایدبار در موبایل */
     .admin-sidebar {
         position: fixed;
-
         top: 0;
         right: -270px;
-
         width: 260px;
         height: 100vh;
-
-        z-index: 1000;
-
-        transition: right .25s ease;
-
-        box-shadow: -10px 0 30px rgba(0,0,0,.2);
+        z-index: 1050; /* Z-index بالاتر برای قرار گرفتن روی همه چیز */
+        transition: right 0.3s ease-in-out;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
     }
 
     .admin-sidebar.open {
         right: 0;
+    }
+
+    /* یک لایه تیره پشت سایدبار وقتی در موبایل باز میشه */
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1040;
+        display: none;
+    }
+    .sidebar-overlay.show {
+        display: block;
     }
 
     .admin-main {
@@ -363,33 +374,24 @@ body {
 
     .admin-topbar {
         height: 65px;
-
         padding: 0 15px;
-
         gap: 12px;
     }
 
     .admin-topbar h1 {
-        font-size: 17px;
+        font-size: 1.1rem;
     }
 
     .mobile-menu-button {
         display: flex;
-
         align-items: center;
         justify-content: center;
-
         width: 40px;
         height: 40px;
-
         border: 0;
-
         border-radius: 10px;
-
         background: var(--cream);
-
         color: var(--wood);
-
         font-size: 22px;
     }
 
@@ -399,25 +401,33 @@ body {
 
     .admin-card-header {
         padding: 15px;
-
-        align-items: flex-start;
-
         flex-direction: column;
+        align-items: stretch; /* دکمه هم عرض باکس بشه */
+        gap: 15px;
+    }
+
+    .admin-card-header h2 {
+        text-align: center;
     }
 
     .admin-card-header .btn {
         width: 100%;
+        justify-content: center;
     }
 
-
-    /* Table mobile */
-
+    /* اصلاح جداول برای موبایل */
     .table-responsive {
         border: 0;
+        border-radius: 0;
+        margin-bottom: 0;
     }
 
     .admin-table {
-        min-width: 600px;
+        min-width: 600px; /* این باعث میشه جدول اسکرول افقی بخوره و فشرده نشه */
     }
 
+    /* فیلترها در موبایل زیر هم قرار بگیرن */
+    .filter-form .row > div {
+        margin-bottom: 10px;
+    }
 }

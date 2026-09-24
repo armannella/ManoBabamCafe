@@ -8,7 +8,10 @@ use App\Models\Item;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use App\Exports\PhoneNumbersExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class AuthController extends Controller
 {
@@ -65,5 +68,27 @@ class AuthController extends Controller
         ]);
 
         return back()->with('success', 'پسورد با موفقیت تغییر پیدا کرد');
+    }
+
+    public function showPhoneNumbers(){
+        $phones = DB::table('phone_numbers')->orderBy('created_at' , 'desc')->get();
+        return view('admin.phone-numbers' , compact('phones'));
+    }
+
+    public function exportPhoneNumbers(){
+        return Excel::download(
+            new PhoneNumbersExport,
+            'phone-numbers.xlsx'
+        );
+    }
+
+    public function deletePhoneNumbers($id){
+        DB::table('phone_numbers')
+        ->where('id', $id)
+        ->delete();
+
+        return redirect()
+        ->route('admin.phone.index')
+        ->with('success', 'شماره با موفقیت حذف شد.');
     }
 }

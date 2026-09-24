@@ -3,7 +3,7 @@
 @section('title', 'منوی کافه | دسته‌بندی‌ها')
 
 @section('content')
-<div class="row justify-content-center my-5">
+<div class="row justify-content-center ">
     <div class="col-12 col-md-8 col-lg-6">
         
         <h2 class="h5 fw-bold text-center mb-4 btn-wood btn-wood-primary" style="">دسته بندی ها</h2>

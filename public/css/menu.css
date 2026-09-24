@@ -413,3 +413,21 @@
         0 1px 0 rgba(255,255,255,0.1);
     border: 1px solid #000;
 }
+
+
+.input-phone {
+    background-color: var(--wood-dark);
+    color: var(--text-on-dark);
+    height: 80px;
+}
+
+.input-phone::placeholder {
+    color: var(--text-on-dark);
+}
+
+.input-phone:focus {
+    background-color: var(--wood-dark);
+    color: var(--text-on-dark);
+    border: solid 3px #8d6e63;
+    
+}

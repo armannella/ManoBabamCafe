@@ -2,7 +2,7 @@
 
 
 @section('content')
-<div class="row justify-content-center my-5">
+<div class="row justify-content-center">
     
     <div class="col-12 col-md-8 col-lg-5">
         
@@ -51,11 +51,13 @@
             </a>
             
             <!-- دکمه باشگاه مشتریان -->
-            <a href="#" class="btn-wood btn-wood-primary w-100">
+            <a href="#" class="btn-wood btn-wood-primary w-100" data-bs-toggle="modal" data-bs-target="#phoneModal">
                 <i class="bi bi-award fs-5"></i>
                 باشگاه مشتریان
             
             </a>
+
+            @include('partials.modal-phone')
 
         </div>
 

@@ -33,7 +33,7 @@
 
 
 <body>
-
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 <div class="admin-layout">
 
 
@@ -48,7 +48,7 @@
             </div>
 
             <div>
-                <strong>کافه من</strong>
+                <strong>کافه من و بابام</strong>
                 <small>مدیریت کافه</small>
             </div>
 
@@ -81,6 +81,14 @@
             >
                 <i class="bi bi-key"></i>
                 <span>تغییر رمز</span>
+            </a>
+
+            <a
+                href="{{ route('admin.phone.index') }}"
+                class="{{ request()->routeIs('admin.phone.*') ? 'active' : '' }}"
+            >
+                <i class="bi bi-phone"></i>
+                <span>شماره تلفن ها</span>
             </a>
 
         </nav>

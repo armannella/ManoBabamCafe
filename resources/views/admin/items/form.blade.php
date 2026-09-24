@@ -244,7 +244,7 @@
 
             <div class="d-flex gap-2">
 
-                <button class="btn btn-wood">
+                <button class="btn btn-wood w-100">
 
                     <i class="bi bi-check-lg"></i>
 
@@ -255,7 +255,7 @@
 
                 <a
                     href="{{ route('admin.items.index') }}"
-                    class="btn btn-light"
+                    class="btn btn-light w-100"
                 >
                     انصراف
                 </a>

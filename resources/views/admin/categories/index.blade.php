@@ -68,7 +68,7 @@
                         </strong>
                     </td>
 
-                    <td>
+                    <td class="text-nowrap">
                         <form
                             action="{{ route('admin.categories.update-sort', $category) }}"
                             method="POST"

@@ -287,7 +287,7 @@
 
 
                     {{-- Actions --}}
-                    <td>
+                    <td class="text-nowrap">
 
                         <div class="d-flex gap-1">
 

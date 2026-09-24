@@ -10,6 +10,7 @@ Route::controller(MenuController::class)->group(function() {
     Route::get('/' , 'showWelcomeMenu')->name('menu.welcome');
     Route::get('/categories' , 'showCategoriesMenu')->name('menu.categories');
     Route::get('/categories/{category}/items' , 'showItemsMenu')->name('menu.items');
+    Route::post('/phone' , 'clientPhone')->name('user.phone');
 });
 
 
@@ -24,6 +25,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::post('/logout' , [AuthController::class , 'logout'])->name('logout');
         Route::get('/password' , [AuthController::class , 'showPassword'])->name('password.edit');
         Route::put('/password' , [AuthController::class , 'changePassword'])->name('password.update');
+
+        Route::get('/phone-numbers' , [AuthController::class , 'showPhoneNumbers'])->name('phone.index');
+        Route::delete('/phone-numbers/{id}' , [AuthController::class , 'deletePhoneNumbers'])->name('phone.destroy');
+
+        Route::get('/phone-numbers/export' , [AuthController::class , 'exportPhoneNumbers'])->name('phone.export');
 
         Route::resource('categories', CategoryController::class);
         Route::patch('/categories/{category}/sort',[CategoryController::class, 'updateSort'])->name('categories.update-sort');
