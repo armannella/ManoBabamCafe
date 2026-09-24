@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('price');
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->boolean('is_active')->default(true);
+            $table->string('description')->nullable();
             $table->string('image')->default('Items_avatar/default.jpg');
             $table->unsignedInteger('sort_id')->default(100);
             $table->timestamps();

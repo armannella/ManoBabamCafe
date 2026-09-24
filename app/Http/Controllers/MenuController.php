@@ -13,13 +13,12 @@ class MenuController extends Controller
     }
 
     public function showCategoriesMenu(){
-
+        $categories = Category::query()->orderBy('sort_id' , 'asc')->get();
+        return view('user.categories' , compact('categories'));
     }
 
     public function showItemsMenu(Category $category){
-
-    }
-    public function showItem(Item $item){
-
+        $items = Item::query()->where('category_id' , $category->id)->where('is_active',true)->orderBy('sort_id')->get();
+        return view('user.items' , compact('items' , 'category'));
     }
 }

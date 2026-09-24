@@ -35,6 +35,7 @@
                 <tr>
 
                     <th>#</th>
+                    <th>آیکون</th>
                     <th>نام دسته‌بندی</th>
                     <th>ترتیب</th>
                     <th class="text-end">عملیات</th>
@@ -53,6 +54,13 @@
                     <td>
                         {{ $loop->iteration }}
                     </td>
+
+                    <td>
+                        <div>
+                                <i class="bi {{ $category->icon }} fs-6"></i>
+                        </div>
+                    </td>
+                    
 
                     <td>
                         <strong>

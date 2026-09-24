@@ -45,7 +45,7 @@
             
             <!-- دکمه مشاهده منو -->
             <!-- لینک route رو بعدا با روت اصلی منوت جایگزین کن -->
-            <a href="#" class="btn-wood btn-wood-primary w-100">
+            <a href="{{ route('menu.categories') }}" class="btn-wood btn-wood-primary w-100">
                 <i class="bi bi-cup-hot fs-5"></i>
                 مشاهده منوی کافه
             </a>

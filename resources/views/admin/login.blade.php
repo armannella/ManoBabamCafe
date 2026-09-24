@@ -165,7 +165,7 @@
 
         <div class="login-footer">
 
-            <a href="{{ route('menu') }}">
+            <a href="{{ route('menu.welcome') }}">
                 <i class="bi bi-arrow-right"></i>
                 برگشت به منوی کافه
             </a>

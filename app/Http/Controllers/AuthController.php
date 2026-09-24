@@ -27,11 +27,7 @@ class AuthController extends Controller
         ])->onlyInput('username');
     }
 
-    public function showMenu(){
-        $categories = Category::all();
-        $items = Item::all();
-        return view('user.menu' , compact('categories' , 'items'));
-    }
+    
 
     public function showAdminDashboard(){
         $categoriesCount= Category::count();

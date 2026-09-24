@@ -88,7 +88,7 @@
 
         <div class="admin-sidebar-bottom">
 
-            <a href="{{ route('menu') }}" target="_blank">
+            <a href="{{ route('menu.welcome') }}" target="_blank">
                 <i class="bi bi-eye"></i>
                 مشاهده منو
             </a>

@@ -53,7 +53,7 @@ class ItemController extends Controller
             $file = $itemRequest->file('image');
             $path = $file->store('Items_avatar' , 'public');
         }
-        $item = $category->items()->create(['name' => $itemRequest->name , 'price' => $itemRequest->price , 'image' => $path , 'is_active' => $itemRequest->boolean('is_active')]);
+        $item = $category->items()->create(['name' => $itemRequest->name , 'price' => $itemRequest->price , 'image' => $path , 'is_active' => $itemRequest->boolean('is_active') , 'description' => $itemRequest->description]);
         return redirect()->route('admin.items.index')->with('success' , "آیتم {$item->name} با موفقیت ایجاد شد .");
     }
 
@@ -88,7 +88,7 @@ class ItemController extends Controller
             $path = $file->store('Items_avatar' , 'public');
             $item->update(['image' => $path]);
         }
-        $item->update(['name' => $itemRequest->name ,'category_id' => $itemRequest->category_id , 'price' => $itemRequest->price ,  'is_active' => $itemRequest->boolean('is_active')]);
+        $item->update(['name' => $itemRequest->name ,'category_id' => $itemRequest->category_id , 'price' => $itemRequest->price ,  'is_active' => $itemRequest->boolean('is_active'), 'description' => $itemRequest->description]);
         return redirect()->route('admin.items.index')->with('success' , "آیتم {$item->name} با موفقیت آپدیت شد .");
     }
 

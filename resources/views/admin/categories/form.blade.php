@@ -58,6 +58,44 @@
 
             </div>
 
+            <div class="mb-4">
+                <label class="form-label fw-bold">انتخاب آیکون دسته‌بندی</label>
+                
+                
+                @php
+                    $cafeIcons = [
+                        'bi-cup-hot',       
+                        'bi-cup-hot-fill',   
+                        'bi-cup',                                  
+                        'bi-cup-straw', 'bi-snow',
+                        'bi-cake2','bi-cake2-fill','bi-egg-fried', 
+                        'bi-droplet', 
+                        'bi-droplet-half','bi-fire',
+                        'bi-stars',      
+                        'bi-heart-fill', 
+                        'bi-award',
+                        'bi-lightning-charge',
+                        'bi-flower1',
+                        'bi-brightness-high',
+                        'bi-moon-stars',                              
+                        'bi-shop','bi-box-seam',
+                        'bi-grid-fill', 
+                    ];
+                @endphp
+
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach($cafeIcons as $icon)
+                        <input type="radio" class="btn-check" name="icon" id="icon_{{ $icon }}" value="bi {{ $icon }}" 
+                            {{ (isset($category) && $category->icon == "bi $icon") ? 'checked' : '' }}>
+                        
+                        <label class="btn btn-outline-secondary d-flex align-items-center justify-content-center" 
+                            for="icon_{{ $icon }}" style="width: 50px; height: 50px;">
+                            <i class="bi {{ $icon }} fs-3"></i>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
 
             <div class="d-flex gap-2">
 

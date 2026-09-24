@@ -24,7 +24,7 @@
 
     <!-- Main Content -->
     
-    <main class="container mt-5 pt-4 mb-4 flex-grow-1">
+    <main class="container mt-5 pt-4 my-4 flex-grow-1">
         @yield('content')
     </main>
 

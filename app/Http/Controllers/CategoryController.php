@@ -30,8 +30,8 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate(['name' => 'required|string']);
-        $category = Category::create(['name' => $request->name ]);
+        $request->validate(['name' => 'required|string' , 'icon' => 'required|string']);
+        $category = Category::create(['name' => $request->name  , 'icon' => $request->icon]);
         return redirect()->route('admin.categories.index')->with('success' , "دسته بندی {$category->name} با موفقیت اضافه شد");
     }
 
@@ -57,9 +57,9 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
-        $request->validate(['name' => 'required|string']);
+        $request->validate(['name' => 'required|string' , 'icon' => 'required|string']);
 
-        $category->update(['name' => $request->name]);
+        $category->update(['name' => $request->name , 'icon' => $request->icon]);
         return redirect()->route('admin.categories.index')->with('success' , "دسته بندی {$category->name} با موفقیت ادیت شد");
 
 

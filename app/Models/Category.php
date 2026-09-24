@@ -9,7 +9,7 @@ class Category extends Model
 {
     /** @use HasFactory<\Database\Factories\CategoryFactory> */
     use HasFactory;
-    protected $fillable = ['name' , 'sort_id'];
+    protected $fillable = ['name' , 'sort_id' , 'icon'];
     public function items(){
         return $this->hasMany(Item::class);
     }

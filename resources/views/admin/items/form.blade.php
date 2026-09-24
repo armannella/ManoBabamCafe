@@ -135,6 +135,31 @@
             </div>
 
 
+            <!-- Description -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    توضیحات
+                </label>
+
+                <input
+                    type="text"
+                    name="description"
+                    class="form-control"
+                    value="{{ old('description', $item->description) }}"
+                    placeholder="مثلاً از چه مواد اولیه ای استفاده شده در تولید این آیتم"
+                    required
+                >
+
+                @error('description')
+                    <div class="text-danger small mt-1">
+                        {{ $message }}
+                    </div>
+                @enderror
+
+            </div>
+
             <!-- Image -->
 
             <div class="mb-3">
@@ -182,6 +207,9 @@
                 </div>
 
             @endif
+
+            
+            
 
 
             <!-- Active -->

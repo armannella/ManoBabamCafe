@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('icon')->default('bi-cup-hot-fill');
             $table->unsignedInteger('sort_id')->default(100);
             $table->timestamps();
         });

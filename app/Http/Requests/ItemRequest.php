@@ -27,6 +27,7 @@ class ItemRequest extends FormRequest
             'price' => ['required' , 'integer' , 'min:1' , 'max:10000000'] ,
             'category_id' => ['required' , 'integer' , 'exists:categories,id'] ,
             'image' => ['image' , 'mimes:png,jpg,jpeg' , 'max:10000'] ,
+            'description' => ['string|nullable'],
             'is_active' => [ 'boolean']
         ];
     }

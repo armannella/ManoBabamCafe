@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::controller(MenuController::class)->group(function() {
     Route::get('/' , 'showWelcomeMenu')->name('menu.welcome');
+    Route::get('/categories' , 'showCategoriesMenu')->name('menu.categories');
+    Route::get('/categories/{category}/items' , 'showItemsMenu')->name('menu.items');
 });
 
 
