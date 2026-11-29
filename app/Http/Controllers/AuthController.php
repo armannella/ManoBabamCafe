@@ -3,92 +3,54 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
-use App\Models\Category;
-use App\Models\Item;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use App\Exports\PhoneNumbersExport;
-use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
-    public function showLoginPage(){
+    public function showLoginPage()
+    {
         return view('admin.login');
     }
 
-    public function loginAdmin(LoginRequest $request){
-        if(Auth::attempt($request->validated())){
+    public function loginAdmin(LoginRequest $request)
+    {
+        if (Auth::attempt($request->validated())) {
             $request->session()->regenerate();
-            return redirect()->route('admin.dashboard')->with('success','خوش آمدید');
+            return redirect()->intended(route('admin.dashboard'))->with('success', 'خوش آمدید');
         }
 
-        return back()->withErrors([
-            'username' => 'یوزر نیم یا پسورد اشتباه است' 
-        ])->onlyInput('username');
+        return back()->withErrors(['username' => 'نام کاربری یا رمز عبور اشتباه است'])->onlyInput('username');
     }
 
-    
-
-    public function showAdminDashboard(){
-        $categoriesCount= Category::count();
-        $itemsCount = Item::count();
-        $activeItemsCount = Item::query()->where('is_active' , true)->count();
-        return view('admin.dashboard' , compact('categoriesCount' , 'itemsCount' , 'activeItemsCount'));
-    }
-
-
-    public function logout(Request $request){
+    public function logout(Request $request)
+    {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login')->with('success' , 'با موفقیت از حساب کاربری خود خارج شدید');
+
+        return redirect()->route('admin.showLogin')->with('success', 'با موفقیت خارج شدید');
     }
 
-    public function showPassword(){
+    public function showPassword()
+    {
         return view('admin.password');
     }
-    
-    public function changePassword(Request $request){
+
+    public function changePassword(Request $request)
+    {
         $request->validate([
-            'current_password' => ['required' , 'string'] ,
-            'password' => ['required' , 'confirmed' , 'min:8' , 'string'],
+            'current_password' => ['required', 'current_password'],
+            'password'         => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'current_password.current_password' => 'رمز فعلی اشتباه است',
+            'password.confirmed'                => 'تکرار رمز جدید مطابقت ندارد',
+            'password.min'                      => 'رمز جدید حداقل ۸ کاراکتر باشد',
         ]);
 
-        $user = Auth::user();
+        $request->user()->update(['password' => $request->password]); // cast "hashed" خودش هش می‌کند
 
-        if (!Hash::check($request->current_password, $user->password)) {
-            return back()->withErrors(['current_password' => 'Current password is incorrect!']);
-        }
-
-        $user->update([
-            'password' => Hash::make($request->password)
-        ]);
-
-        return back()->with('success', 'پسورد با موفقیت تغییر پیدا کرد');
-    }
-
-    public function showPhoneNumbers(){
-        $phones = DB::table('phone_numbers')->orderBy('created_at' , 'desc')->get();
-        return view('admin.phone-numbers' , compact('phones'));
-    }
-
-    public function exportPhoneNumbers(){
-        return Excel::download(
-            new PhoneNumbersExport,
-            'phone-numbers.xlsx'
-        );
-    }
-
-    public function deletePhoneNumbers($id){
-        DB::table('phone_numbers')
-        ->where('id', $id)
-        ->delete();
-
-        return redirect()
-        ->route('admin.phone.index')
-        ->with('success', 'شماره با موفقیت حذف شد.');
+        return back()->with('success', 'رمز عبور با موفقیت تغییر کرد');
     }
 }

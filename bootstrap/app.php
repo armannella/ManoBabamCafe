@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // مهمان به صفحه ورود ادمین؛ ادمینِ لاگین‌شده مستقیم به داشبورد
+        $middleware->redirectGuestsTo(fn () => route('admin.showLogin'));
+        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

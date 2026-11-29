@@ -149,7 +149,6 @@
                     class="form-control"
                     value="{{ old('description', $item->description) }}"
                     placeholder="مثلاً از چه مواد اولیه ای استفاده شده در تولید این آیتم"
-                    required
                 >
 
                 @error('description')
@@ -198,9 +197,9 @@
                         "
                     >
 
-                    <a href="{{ route('admin.items.deleteImage' , $item) }}" class="btn btn-danger">
-                      حذف عکس
-                    </a>
+                    @if($item->exists && $item->image !== \App\Models\Item::DEFAULT_IMAGE)
+                        <button type="submit" form="delete-image-form" class="btn btn-danger btn-sm">حذف عکس</button>
+                    @endif
 
 
 
@@ -263,6 +262,12 @@
             </div>
 
         </form>
+        @if($item->exists)
+            <form id="delete-image-form" method="POST" action="{{ route('admin.items.deleteImage', $item) }}" class="d-none">
+                @csrf
+                @method('DELETE')
+            </form>
+        @endif
 
     </div>
 

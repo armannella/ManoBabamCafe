@@ -19,7 +19,7 @@
             href="{{ route('admin.phone.export') }}"
             class="btn btn-wood"
         >
-            <i class="bi bi-plus-lg"></i>
+            <i class="bi bi-file-earmark-excel"></i>
             خروجی اکسل
         </a>
 
@@ -95,7 +95,7 @@
 
                 <tr>
 
-                    <td colspan="3" class="text-center py-5">
+                    <td colspan="4" class="text-center py-5">
 
                         <i class="bi bi-folder2-open fs-2"></i>
 

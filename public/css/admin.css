@@ -333,6 +333,7 @@ body {
 }
 
 
+
 /* Mobile */
 
 /* Mobile Optimizations */
@@ -429,5 +430,16 @@ body {
     /* فیلترها در موبایل زیر هم قرار بگیرن */
     .filter-form .row > div {
         margin-bottom: 10px;
+    }
+}
+
+.admin-sidebar { overflow-y: auto; }
+
+@media (min-width: 768px) {
+    .admin-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        align-self: flex-start;
     }
 }

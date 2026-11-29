@@ -1,0 +1,119 @@
+/* ===== menu-plus.css — هماهنگ با پالت menu.css (قهوه‌ای #3e2723 / #795548 / کرم #fdf5e6) ===== */
+:root{
+  --mb-dark:#27140e; --mb-ink:#1d0f0a; --mb-wood-d:#3e2723; --mb-wood:#5d4037; --mb-wood-m:#795548;
+  --mb-wood-l:#a1887f; --mb-sand:#d7ccc8; --mb-cream:#fdf5e6; --mb-honey:#e0b97d;
+  --mb-ease:cubic-bezier(.22,.8,.3,1);
+  --mb-grain:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(0,0,0,.03) 10px,rgba(0,0,0,.03) 20px);
+}
+html{-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}   /* لازم است: .btn-wood در menu.css دارای display:flex است */
+.mb-main{padding-bottom:110px}
+
+/* هدر فشرده‌تر در موبایل */
+@media (max-width:575px){
+  .cafe-logo{width:52px!important;height:52px!important}
+  .cafe-name{font-size:1.3rem!important}
+}
+
+/* ---------- انیمیشن ورود (بدون قفل‌کردن transform تا hover/active کارت‌ها کار کند) ---------- */
+@keyframes mbUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mb-card{animation:mbUp .5s var(--mb-ease) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.mb-main{animation:mbUp .4s var(--mb-ease) backwards}
+
+/* ---------- پلانک چوبی (هم‌سبک wood-modal-content) ---------- */
+.mb-plank{position:relative;overflow:hidden;color:var(--mb-cream);
+  background:linear-gradient(to bottom,var(--mb-wood),var(--mb-wood-d));border:2px solid var(--mb-wood-m);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 15px 35px rgba(0,0,0,.6)}
+.mb-plank::before{content:'';position:absolute;inset:0;background-image:var(--mb-grain);pointer-events:none}
+.mb-plank>*{position:relative;z-index:2}
+
+/* ---------- دکمه چوبی سه‌بعدی (هم‌سبک btn-wood-primary) ---------- */
+.mb-add-btn,.mb-btn-ghost{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;
+  padding:9px 14px;border-radius:12px;color:var(--mb-cream);white-space:nowrap;
+  background:linear-gradient(to bottom,#795548,#4e342e);border:1px solid var(--mb-wood-d);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.15),inset 0 -3px 0 rgba(0,0,0,.3),0 4px 8px rgba(62,39,35,.4);
+  text-shadow:1px 1px 2px rgba(0,0,0,.6);
+  transition:transform .15s var(--mb-ease),box-shadow .15s var(--mb-ease),background .2s;
+}
+.mb-add-btn:hover{background:linear-gradient(to bottom,#6d4c41,#3e2723)}
+.mb-add-btn:active,.mb-btn-ghost:active{transform:translateY(2px);box-shadow:inset 0 3px 5px rgba(0,0,0,.5),0 1px 2px rgba(62,39,35,.3)}
+.mb-add-btn.is-added{background:linear-gradient(to bottom,#7d8a4a,#4f5a28);border-color:#3b441e}
+.mb-add-btn.pop{animation:mbPop .4s var(--mb-ease)}
+.mb-btn-ghost{background:transparent;box-shadow:inset 0 0 0 2px rgba(253,245,230,.3),inset 0 2px 6px rgba(0,0,0,.4);text-shadow:none}
+@keyframes mbPop{40%{transform:scale(1.08)}}
+
+/* دکمه داخل کارت آیتم (ستون ۵۰٪ باریک است) */
+.wood-item-content .mb-add-btn{width:100%;justify-content:center;padding:8px 6px;font-size:12px}
+
+/* ---------- دکمه شناور ---------- */
+.mb-fab{position:fixed;z-index:1040;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;cursor:pointer;
+  color:var(--mb-cream);font-family:inherit;font-weight:800;font-size:14px;
+  background:radial-gradient(circle at 30% 20%,#8d6e63,var(--mb-wood) 55%,var(--mb-dark));border:1px solid var(--mb-wood-d);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 var(--mb-dark),0 14px 26px rgba(0,0,0,.45);
+  animation:mbFabIn .45s var(--mb-ease);transition:transform .15s var(--mb-ease)}
+.mb-fab:active{transform:translateY(3px) scale(.97)}
+.mb-fab i{font-size:20px}
+.mb-fab-badge{background:var(--mb-honey);color:var(--mb-dark);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.mb-fab-total{font-size:12px;opacity:.9}.mb-fab-total::after{content:' تومان'}
+@keyframes mbFabIn{from{opacity:0;transform:translateY(40px) scale(.8)}}
+
+/* ---------- Bottom Sheet ---------- */
+.mb-sheet .modal-dialog{margin:0;position:fixed;bottom:0;left:50%;width:100%;max-width:520px;height:auto;
+  transform:translate(-50%,100%)!important;transition:transform .4s var(--mb-ease)!important}
+.mb-sheet.show .modal-dialog{transform:translate(-50%,0)!important}
+.mb-sheet .modal-content{border-radius:24px 24px 0 0;max-height:88vh;padding-bottom:env(safe-area-inset-bottom)}
+.mb-sheet-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:2px solid var(--mb-dark)}
+.mb-sheet-head h5{font-weight:800;font-size:16px;text-shadow:1px 2px 3px rgba(0,0,0,.8)}
+.mb-close{width:35px;height:35px;border-radius:50%;color:var(--mb-cream);background:rgba(39,20,14,.7);border:1px solid var(--mb-wood-m)}
+.mb-sheet .modal-body{padding:14px 16px}
+.mb-sheet-foot{padding:14px 16px 16px;border-top:2px solid var(--mb-dark);background:rgba(0,0,0,.2)}
+
+.mb-table-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:13px}
+.mb-table-row input,.mb-search{background:var(--mb-ink);color:var(--mb-sand);border:0;
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.15)}
+.mb-table-row input{width:90px;text-align:center;border-radius:10px;padding:8px;font-family:inherit}
+
+.mb-lines{display:flex;flex-direction:column;gap:10px}
+.mb-line{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px;padding:10px;border-radius:14px;
+  background:rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -2px 6px rgba(0,0,0,.35);animation:mbUp .35s var(--mb-ease) backwards}
+.mb-line-name{font-weight:700;font-size:14px}.mb-line-unit{opacity:.7}
+.mb-line-sum{font-weight:800;font-size:13px;color:var(--mb-honey);min-width:56px;text-align:left}
+.mb-stepper{display:flex;align-items:center;gap:6px}.mb-qty{min-width:22px;text-align:center;font-weight:800}
+.mb-step{width:30px;height:30px;border-radius:50%;border:1px solid var(--mb-wood-d);display:grid;place-items:center;color:var(--mb-cream);cursor:pointer;
+  background:linear-gradient(to bottom,#795548,#4e342e);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 var(--mb-dark);transition:transform .12s}
+.mb-step:active{transform:translateY(2px);box-shadow:none}
+.mb-step-del{background:linear-gradient(to bottom,#8e3b32,#612119)}
+
+/* پلاک جمع کل: همان افکت کنده‌کاری wood-item-price */
+.mb-total{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;margin-bottom:8px;
+  background:var(--mb-ink);box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.1)}
+.mb-total strong{font-size:20px;color:var(--mb-honey)}
+.mb-note{font-size:11px;opacity:.75;margin:0 0 12px}
+.mb-empty{text-align:center;padding:28px 10px;opacity:.75}.mb-empty i{font-size:42px;display:block;margin-bottom:8px}
+
+/* ---------- توست ---------- */
+.mb-toast{position:fixed;z-index:2000;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  max-width:90vw;padding:10px 18px;border-radius:999px;font-size:13px;color:var(--mb-cream);background:var(--mb-dark);
+  box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 0 0 1px var(--mb-wood-m);transition:all .35s var(--mb-ease)}
+.mb-toast.show{opacity:1;transform:translate(-50%,0)}
+.mb-toast.err{box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 0 0 1px #c0392b}
+
+/* ---------- جستجو ---------- */
+.mb-search{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding:0 14px;height:46px;border-radius:14px}
+.mb-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font-family:inherit;font-size:14px}
+.mb-search input::placeholder{color:rgba(215,204,200,.6)}
+
+/* ---------- لودینگ اولیه ---------- */
+#splash{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mb-cream);
+  background:var(--mb-grain),linear-gradient(to bottom,var(--mb-wood-d),var(--mb-dark));transition:opacity .5s var(--mb-ease),visibility .5s}
+#splash i.bi-cup-hot-fill{font-size:64px;color:var(--mb-sand);animation:mbBob 1.4s ease-in-out infinite}
+#splash strong{font-size:1.4rem;text-shadow:1px 2px 3px rgba(0,0,0,.8)}
+#splash.hide{opacity:0;visibility:hidden}.no-splash #splash{display:none}
+.mb-dots{display:flex;gap:6px}.mb-dots i{width:8px;height:8px;border-radius:50%;background:var(--mb-honey);animation:mbDot 1s infinite}
+.mb-dots i:nth-child(2){animation-delay:.15s}.mb-dots i:nth-child(3){animation-delay:.3s}
+@keyframes mbBob{50%{transform:translateY(-8px)}}
+@keyframes mbDot{0%,80%,100%{opacity:.25;transform:scale(.7)}40%{opacity:1;transform:scale(1)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

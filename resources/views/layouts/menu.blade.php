@@ -2,37 +2,47 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'کافه من و بابام')</title>
-    
-    <!-- Bootstrap 5 RTL CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
-    
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    
-    <!-- Vazirmatn Font -->
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#3a2114">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>@yield('title', ($s['cafe_name'] ?? 'کافه').' | منوی دیجیتال')</title>
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
+    <script>try{if(sessionStorage.getItem('mb_splash'))document.documentElement.classList.add('no-splash')}catch(e){}</script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/menu.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/menu-plus.css') }}">
 </head>
 <body>
+    <div id="splash" aria-hidden="true">
+        <i class="bi bi-cup-hot-fill"></i>
+        <strong>{{ $s['cafe_name'] ?? '' }}</strong>
+        <span class="mb-dots"><i></i><i></i><i></i></span>
+    </div>
 
-    
     @include('partials.header')
 
-
-    <!-- Main Content -->
-    
-    <main class="container mt-1 pt-4 mb-5 flex-grow-1">
+    <main class="container pt-3 mb-5 flex-grow-1 ">
         @yield('content')
     </main>
 
-    <!-- Footer -->
     @include('partials.footer')
+    @include('partials.cart')
+
+    <div id="flash" hidden data-success="{{ session('success') }}" data-error="{{ $errors->first() }}"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
+    <script src="{{ asset('js/order.js') }}" defer></script>
+    <script src="{{ asset('js/pwa.js') }}" defer></script>
+    <script>
+        (function(){var s=document.getElementById('splash');function h(){s&&s.classList.add('hide');try{sessionStorage.setItem('mb_splash','1')}catch(e){}}
+        window.addEventListener('load',function(){setTimeout(h,400)});setTimeout(h,3000);})();
+    </script>
     @stack('scripts')
 </body>
 </html>

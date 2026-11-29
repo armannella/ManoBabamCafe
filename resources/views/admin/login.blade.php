@@ -92,10 +92,10 @@
 
                 <div class="input-wrapper">
 
-                    <i class="bi bi-envelope"></i>
+                    <i class="bi bi-person"></i>
 
                     <input
-                        type="username"
+                        type="text"
                         id="username"
                         name="username"
                         value="{{ old('username') }}"
