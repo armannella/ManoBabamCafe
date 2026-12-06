@@ -6,8 +6,14 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PhoneNumberController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
+
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
 
 Route::controller(MenuController::class)->group(function () {
     Route::get('/', 'showWelcomeMenu')->name('menu.welcome');
@@ -15,6 +21,9 @@ Route::controller(MenuController::class)->group(function () {
     Route::get('/categories/{category}/items', 'showItemsMenu')->name('menu.items');
     Route::post('/phone', 'clientPhone')->middleware('throttle:5,1')->name('user.phone');
 });
+
+Route::get('/blog', [PostController::class, 'publicIndex'])->name('blog.index');
+Route::get('/blog/{post}', [PostController::class, 'publicShow'])->name('blog.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/admin', [AuthController::class, 'showLoginPage'])->name('admin.showLogin');
@@ -42,4 +51,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('items', ItemController::class);
     Route::patch('/items/{item}/sort', [ItemController::class, 'updateSort'])->name('items.update-sort');
     Route::delete('/items/{item}/image', [ItemController::class, 'deleteImage'])->name('items.deleteImage'); // قبلاً GET بود
-});
+    Route::resource('posts', PostController::class)->except(['show']);
+
+    });

@@ -23,7 +23,7 @@
                 @php $img = asset('storage/'.$item->image); @endphp
                 <div class="wood-item-card mb-card" style="--i:{{ $loop->index }}" role="button" tabindex="0"
                      data-open-item data-search="{{ $item->name }}"
-                     data-id="{{ $item->id }}" data-name="{{ $item->name }}" data-price="{{ $item->price }}"
+                     data-id="{{ $item->id }}" data-name="{{ $item->name }}" data-price="{{ number_format($item->price) }}"
                      data-desc="{{ $item->description }}" data-img="{{ $img }}">
 
                     <div class="wood-item-image-wrapper">

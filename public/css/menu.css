@@ -214,14 +214,11 @@
 
 .wood-item-card {
     display: flex;
-    /* گرادیانت از بالا به پایین برای شبیه‌سازی تابش نور */
     background: linear-gradient(to bottom, #6d4c41, #3e2723); 
     border: 1px solid #3e2723;
-    /* این حاشیه ضخیم پایینی، بُعد سوم (ضخامت چوب) رو ایجاد می‌کنه */
     border-bottom: 5px solid #27140e; 
     border-radius: 18px;
     overflow: hidden;
-    /* ترکیب سایه داخلی (نور لبه) و سایه بیرونی (افتادن روی زمین) */
     box-shadow: 
         inset 0 2px 0 rgba(255, 255, 255, 0.2), 
         inset 0 -2px 5px rgba(0, 0, 0, 0.4),    
@@ -230,16 +227,6 @@
     min-height: 140px;
     text-decoration: none;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* پترن بافت چوب */
-.wood-item-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 20px);
-    pointer-events: none;
-    z-index: 1;
 }
 
 /* حالت هاور (بالا آمدن کارت) */
@@ -254,9 +241,8 @@
 /* حالت کلیک (فشرده شدن کارت مثل یک دکمه فیزیکی) */
 .wood-item-card:active {
     transform: translateY(2px);
-    /* کم شدن ضخامت حاشیه پایینی برای القای حس فشرده شدن */
     border-bottom-width: 2px; 
-    margin-bottom: 3px; /* جلوگیری از پرش المان‌های پایینی */
+    margin-bottom: 3px;
     box-shadow: 
         inset 0 3px 8px rgba(0, 0, 0, 0.6), 
         0 2px 4px rgba(39, 20, 14, 0.3);
@@ -298,7 +284,19 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+    position: relative;
+    overflow: hidden;
     z-index: 2;
+}
+
+/* پترن بافت چوب فقط روی بخش اطلاعات */
+.wood-item-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 20px);
+    pointer-events: none;
+    z-index: 0;
 }
 
 .wood-item-title {
@@ -308,21 +306,24 @@
     margin-bottom: 12px;
     text-shadow: 1px 2px 3px rgba(0,0,0,0.8);
     line-height: 1.4;
+    position: relative;
+    z-index: 1;
 }
 
 /* قیمت - افکت کنده کاری عمیق روی چوب */
 .wood-item-price {
-    background: #1d0f0a; /* قهوه ای بسیار تاریک (فضای خالی) */
+    background: #1d0f0a;
     color: #d7ccc8;
     padding: 6px 16px;
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 700;
-    /* ترکیب سایه مشکی داخلی و یک خط روشن بیرونی در پایین */
     box-shadow: 
         inset 0 3px 6px rgba(0,0,0,0.8),
         inset 0 -1px 0 rgba(255,255,255,0.05),
-        0 1px 0 rgba(255,255,255,0.15); 
+        0 1px 0 rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 1;
 }
 
 
@@ -430,4 +431,206 @@
     color: var(--text-on-dark);
     border: solid 3px #8d6e63;
     
+}
+
+
+/* new */
+
+
+/* ===== Blog & Article Styles (Wood Theme) ===== */
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: linear-gradient(to bottom, #6d4c41, #3e2723);
+    border: 1px solid #3e2723;
+    border-bottom: 5px solid #27140e;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-on-dark);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.4),
+        0 6px 12px rgba(39, 20, 14, 0.35);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blog-card:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.25),
+        0 12px 20px rgba(39, 20, 14, 0.45);
+}
+
+.blog-card-img-wrapper {
+    width: 100%;
+    height: 190px;
+    background-color: #27140e;
+    border-bottom: 2px solid #27140e;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.blog-card-placeholder {
+    font-size: 2.5rem;
+    color: #d7ccc8;
+}
+
+.blog-card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.blog-card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.7);
+}
+
+.blog-card-intro {
+    font-size: 0.92rem;
+    color: #efebe9;
+    line-height: 1.75;
+    text-align: justify;
+    margin-bottom: 14px;
+    flex-grow: 1;
+}
+
+.blog-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffe0b2;
+}
+
+/* صفحه نمایش مقاله */
+.article-container {
+    background-color: #fffaf5;
+    border: 2px solid var(--wood-medium);
+    border-radius: 20px;
+    padding: 22px 16px;
+    box-shadow: 0 8px 22px rgba(62, 39, 35, 0.14);
+}
+
+@media (min-width: 768px) {
+    .article-container {
+        padding: 36px 40px;
+    }
+}
+
+/* عنوان اصلی مقاله (H1): ابتدای صفحه و وسط‌چین */
+.article-title {
+    text-align: center;
+    color: var(--wood-dark);
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.45;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid rgba(121, 85, 72, 0.25);
+}
+
+@media (min-width: 768px) {
+    .article-title {
+        font-size: 2.1rem;
+    }
+}
+
+/* مقدمه مقاله: بعد از عنوان اصلی و Justify */
+.article-intro {
+    text-align: justify;
+    color: #2c1d18;
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.95;
+    background-color: var(--wood-light);
+    border-right: 4px solid var(--wood-medium);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 28px;
+}
+
+/* بخش‌های تکرارشونده مقاله */
+.article-section {
+    margin-top: 28px;
+}
+
+/* عنوان‌های فرعی: سمت راست (در RTL می‌شود text-start) */
+.article-subheading {
+    text-align: right;
+    color: var(--wood-dark);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+@media (min-width: 768px) {
+    .article-subheading {
+        font-size: 1.45rem;
+    }
+}
+
+/* متن بخش‌ها: Justify و خوانا در موبایل */
+.article-body {
+    text-align: justify;
+    color: #33241f;
+    font-size: 1rem;
+    line-height: 1.95;
+}
+
+/* لینک‌های ترجمه‌شده داخل متن مقاله */
+.article-link {
+    color: #5d4037;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+
+.article-link:hover {
+    color: #27140e;
+}
+
+/* تصویر داخل بخش‌ها: وسط‌چین، بزرگ‌تر از صفحه => فول‌سایز، کوچک‌تر => سایز اصلی */
+.article-image-wrapper {
+    text-align: center;
+    margin: 18px 0 6px;
+}
+
+.article-image {
+    display: inline-block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    border: 3px solid var(--wood-medium);
+    box-shadow: 0 6px 14px rgba(62, 39, 35, 0.2);
+}
+
+/* باکس لینک‌دهی داخلی به منو و مقالات مرتبط */
+.article-menu-box {
+    background: linear-gradient(135deg, #5d4037, #3e2723);
+    color: var(--text-on-dark);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 32px;
+    border-bottom: 4px solid #27140e;
 }

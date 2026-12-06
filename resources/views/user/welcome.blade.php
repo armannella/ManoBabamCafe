@@ -29,7 +29,10 @@
             <a href="{{ route('menu.categories') }}" class="btn-wood btn-wood-primary w-100 mb-card" style="--i:1">
                 <i class="bi bi-cup-hot fs-5"></i> مشاهده منوی کافه
             </a>
-            <a href="#" class="btn-wood btn-wood-primary w-100 mb-card" style="--i:2" data-bs-toggle="modal" data-bs-target="#phoneModal">
+            <a href="{{ route('blog.index') }}" class="btn-wood btn-wood-primary w-100 mb-card" style="--i:2">
+                <i class="bi bi-journal-richtext fs-5"></i> بلاگ و مقالات
+            </a>
+            <a href="#" class="btn-wood btn-wood-primary w-100 mb-card" style="--i:3" data-bs-toggle="modal" data-bs-target="#phoneModal">
                 <i class="bi bi-award fs-5"></i> باشگاه مشتریان
             </a>
             

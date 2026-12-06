@@ -30,6 +30,7 @@
                     ['admin.dashboard',     'admin.dashboard',    'bi-speedometer2', 'داشبورد'],
                     ['admin.categories.index', 'admin.categories.*', 'bi-grid',       'دسته‌بندی‌ها'],
                     ['admin.items.index',   'admin.items.*',      'bi-cup-hot',      'آیتم‌ها'],
+                    ['admin.posts.index',      'admin.posts.*',      'bi-journal-richtext',  'مقالات و بلاگ'],
                     ['admin.phone.index',   'admin.phone.*',      'bi-phone',        'شماره تلفن‌ها'],
                     ['admin.qr',            'admin.qr',           'bi-qr-code',      'QR Code میزها'],
                     ['admin.settings.edit', 'admin.settings.*',   'bi-gear',         'تنظیمات سایت'],

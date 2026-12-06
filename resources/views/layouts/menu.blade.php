@@ -8,6 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>@yield('title', ($s['cafe_name'] ?? 'کافه').' | منوی دیجیتال')</title>
+    <meta name="description" content="@yield('meta_description', ($s['cafe_name'] ?? 'کافه') . ' - منوی دیجیتال و مجله کافه')">
+    @stack('meta')
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
     <script>try{if(sessionStorage.getItem('mb_splash'))document.documentElement.classList.add('no-splash')}catch(e){}</script>
@@ -44,5 +46,30 @@
         window.addEventListener('load',function(){setTimeout(h,400)});setTimeout(h,3000);})();
     </script>
     @stack('scripts')
+
+    <script>
+(() => {
+  const map = {'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
+  const toFa = s => s.replace(/[0-9]/g, d => map[d]);
+
+  const walk = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const p = n.parentElement;
+      if (!p || ['SCRIPT','STYLE','INPUT','TEXTAREA','SELECT','CODE','PRE'].includes(p.tagName)) continue;
+      if (p.closest('[data-no-fa]')) continue;
+      if (/[0-9]/.test(n.nodeValue)) n.nodeValue = toFa(n.nodeValue);
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    walk(document.body);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(node => {
+      if (node.nodeType === 1) walk(node);
+    }))).observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
